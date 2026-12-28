@@ -9,13 +9,13 @@ export const short = {
 
 export const long = {
   en_US:
-    'Connect to PostgreSQL, MySQL or ClickHouse. Inspect table relationships, edit queries in tabs and turn results into charts or exports.',
+    'Connect to PostgreSQL, MySQL, MariaDB, ClickHouse, SQL Server and other databases. Browse tables and their relationships, edit queries in tabs, save the ones you reuse, and chart or export the results.',
   es_ES:
-    'Conecta con PostgreSQL, MySQL o ClickHouse. Explora relaciones entre tablas, edita consultas en pestañas y crea gráficos o exporta los resultados.',
+    'Conecta con PostgreSQL, MySQL, MariaDB, ClickHouse, SQL Server y otras bases de datos. Explora tablas y sus relaciones, edita consultas en pestañas, guarda las que reutilizas y representa o exporta los resultados.',
   de_DE:
-    'Verbinde dich mit PostgreSQL, MySQL oder ClickHouse. Prüfe Tabellenbeziehungen, bearbeite Abfragen in Tabs und exportiere die Ergebnisse oder erstelle Diagramme.',
+    'Verbinde dich mit PostgreSQL, MySQL, MariaDB, ClickHouse, SQL Server und weiteren Datenbanken. Durchsuche Tabellen und ihre Beziehungen, bearbeite Abfragen in Tabs, speichere häufig genutzte und stelle Ergebnisse als Diagramm dar oder exportiere sie.',
   pl_PL:
-    'Połącz się z PostgreSQL, MySQL lub ClickHouse. Sprawdzaj relacje między tabelami, edytuj zapytania w kartach i twórz wykresy lub eksportuj wyniki.',
+    'Połącz się z PostgreSQL, MySQL, MariaDB, ClickHouse, SQL Server i innymi bazami danych. Przeglądaj tabele i ich relacje, edytuj zapytania w kartach, zapisuj te, których używasz częściej, oraz twórz wykresy lub eksportuj wyniki.',
   fr_FR:
-    'Connectez-vous à PostgreSQL, MySQL ou ClickHouse. Examinez les relations entre tables, modifiez vos requêtes dans des onglets et créez des graphiques ou exportez les résultats.',
+    'Connectez-vous à PostgreSQL, MySQL, MariaDB, ClickHouse, SQL Server et d’autres bases de données. Parcourez les tables et leurs relations, modifiez vos requêtes dans des onglets, enregistrez celles que vous réutilisez, et créez des graphiques ou exportez les résultats.',
 }

@@ -1,19 +1,52 @@
+# Dory
+
 ## Documentation
 
-- [Dory self-hosting guide](https://www.getdory.dev/docs/deploy/self-hosting) covers application settings and data storage.
-- [Dory SQL client guide](https://github.com/dorylab/dory#-sql-client) shows how to browse schemas, run queries and visualize results.
+- [Dory documentation](https://www.getdory.dev/docs) — connecting databases, the SQL workspace, reports and agent workspaces.
 
-## Open your workspace
+## What you get on StartOS
 
-1. Complete **Set Access Password** in StartOS. Save the password in a password manager. The browser will ask for it along with the username `dory`.
-2. Use **Set Primary URL** to choose the HTTPS address you will normally use. Changing this address restarts Dory, so save open work first.
-3. Choose **Open UI**, enter the browser credentials and create your personal Dory account. There is no verification email. Share the browser password only with people you trust to create accounts and connect to databases from your server.
-4. Add a connection using a database address reachable from the server. Use a read-only database account for exploration. Open a SQL tab and run `SELECT 1` to check connectivity.
+A **Web Interface** for browsing databases and running SQL, protected by two sign-ins: an access password for the whole site, and a personal Dory account for each person.
 
-## Recover access and data
+## Getting set up
 
-If you lose the browser password, run **Set Access Password** again. Everyone using the shared browser password will need the new value. Personal Dory passwords stay the same.
+1. Run **Set Access Password** and save the username and password it shows.
+2. Run **Set Primary URL** and choose the address you will normally use.
+3. Start Dory and open the **Web Interface**. Enter the access username and password when the browser asks.
+   Always use an `https://` address. Parts of Dory do not load over `http://`.
+4. Choose **Sign up** and create your Dory account. No verification email is sent. If Dory then shows only your team's name, click **Switch team**.
+5. Under **Data Sources**, click **Add data source** and enter your database's details. Test it, save it, then open it to run your first query. To try Dory without a database, open the built-in **Hacker News Demo**.
 
-If sign-in fails after an address change, select the new primary URL and reopen Dory from **Open UI**. Keep access on a trusted network. Other services on this server can reach the application directly.
+## Using Dory
 
-Use StartOS to back up Dory before updates and restore the whole service together. The backup includes the key needed to decrypt saved connections. Back up every external database separately.
+### Connecting to a database
+
+Dory connects from your server, so use an address your server can reach.
+
+- **A database elsewhere:** enter its hostname or IP address and port. For a computer at home, that is its address on your network, not `localhost`.
+- **A database on this server:** the service must offer its database as an interface. Use the address and port shown on that interface. Most services keep their internal database private, and Dory cannot reach those.
+- **SQLite and DuckDB:** Dory can create a new file database and keeps it with its own data. It cannot open files from your computer.
+
+Use a read-only database account unless you mean to change data.
+
+If you publish Dory through a tunnel to keep your home IP private, send its outbound traffic through that tunnel too. Otherwise the databases you connect to, and GitHub when you open App Center, see your home IP. If you use a tunnel for another reason, nothing needs to change.
+
+### Who can get in
+
+- **Sign-up is always open.** Dory has no way to close it, so anyone with the access password can create an account.
+- **Accounts are not private from each other.** Any account holder can read the data Dory stores, including other people's saved connections. Share the access password only with people you would trust with every database you connect.
+- **Other services on this server can reach Dory without the access password,** and could create an account too. Install Dory only alongside services you trust.
+
+### App Center
+
+App Center installs third-party apps that run code inside Dory, where they can reach its data. Any account holder can install one, for everyone. Opening App Center contacts GitHub to fetch the list of apps.
+
+### AI features
+
+Dory's AI features need a provider that this package does not set up, so they do not work here. Browsing, SQL, charts and exports do not depend on them.
+
+### Actions
+
+- **Set Access Password** replaces the access password for everyone. Dory accounts keep their own passwords.
+- **Set Primary URL** changes Dory's main address. You can sign in at its other `https://` addresses too, but the App Center and links Dory creates work only with the main one. Dory restarts.
+- **Configure Email** lets Dory send password reset links and team invitations. Without it, a forgotten Dory account password cannot be reset until you set up email.
