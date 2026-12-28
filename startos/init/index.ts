@@ -10,7 +10,8 @@ import { storeJson } from '../fileModels/store.json'
 import { i18n } from '../i18n'
 import { randomString } from '../utils'
 
-const seedKeys = sdk.setupOnInit(async (effects) => {
+const seedKeys = sdk.setupOnInit(async (effects, kind) => {
+  if (kind !== 'install') return
   const store = await storeJson.read().once()
   await storeJson.merge(effects, {
     authSecret: store?.authSecret ?? randomString(64),

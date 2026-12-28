@@ -19,6 +19,7 @@ const dict = {
   'Choose an available address for Dory sign-in.': 15,
   'Configure Email': 16,
   'Let Dory send password reset links and team invitations by email.': 17,
+  'Missing Dory keys. Restore a complete backup.': 18,
 } as const
 
 /**

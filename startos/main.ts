@@ -16,7 +16,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     }))
     .const(effects)
   if (!store?.authSecret || !store.connectionKey)
-    throw new Error('Dory keys not found in store.json')
+    throw new Error(i18n('Missing Dory keys. Restore a complete backup.'))
 
   const url = await primaryUrl.bestUsable(effects).const()
   if (!url)
@@ -26,9 +26,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
       effects,
       uiHostId,
       (host) =>
-        host?.bindings[uiPort]?.interfaces[
-          uiInterfaceId
-        ]?.addressInfo.nonLocal.format() ?? [],
+        host?.bindings[uiPort]?.interfaces[uiInterfaceId]?.addressInfo.nonLocal
+          .filter({ predicate: (address) => address.ssl })
+          .format() ?? [],
     )
     .const()
 

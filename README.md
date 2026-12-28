@@ -51,7 +51,7 @@ Accounts, saved connections, queries and reports are in `pglite`. Passwords of s
 
 `store.json` on the `startos` volume is the package's only file. Dory has no configuration file: the package passes settings as environment variables, which Dory reads on every start.
 
-- `authSecret` signs sessions and `connectionKey` encrypts saved connection credentials. Both are generated when missing. Replacing `connectionKey` makes saved credentials unreadable.
+- `authSecret` signs sessions and `connectionKey` encrypts saved connection credentials. Both are generated once, at install. If either is missing later, Dory does not start and its log says to restore a complete backup, because a new `connectionKey` could not read the saved credentials.
 - `accessPassword`, `primaryUrl` and `smtp` hold the results of the three actions.
 
 ## Dependencies
@@ -62,7 +62,7 @@ None. Dory connects to databases by the address the user enters.
 
 One interface, `ui`, serves the web application over HTTP on port 3000. StartOS asks for HTTP Basic credentials (username `dory`) before passing any request on, and admits nobody until a password is set. That check covers published addresses only: other services on the server can reach port 3000 on the container directly.
 
-Dory accepts sign-ins from every address of the interface, but its App Center rejects requests from any address other than the primary URL. It needs HTTPS: only `https://` addresses are offered as the primary URL, session cookies are HTTPS-only, and pages such as Work crash in the browser over plain `http://`.
+Dory accepts sign-ins from every `https://` address of the interface, but its App Center rejects requests from any address other than the primary URL. Plain `http://` addresses are not offered as the primary URL and are refused at sign-in, and pages such as Work crash in the browser over them.
 
 Dory trusts this server's root CA, so it can verify HTTPS addresses of other services on the server.
 
@@ -108,7 +108,7 @@ Both volumes are copied whole while Dory is stopped, so accounts, connections, f
 3. Clients that send their own `Authorization` header, such as the MCP bridge and the Dory CLI, cannot pass the access password prompt.
 4. GitHub and Google sign-in, and the GitHub and Google Drive knowledge connectors, need OAuth credentials the package does not accept.
 5. SQLite, DuckDB and file connections take a path inside the container. There is no upload, and a file saved outside `/app/localdata` is lost on restart. `HOME` points there so Dory's default folder for new databases is kept.
-6. The package sets no AI provider, and upstream's Docker build does not let a team add its own, so Dory's AI features are unavailable.
+6. Dory's AI features are unavailable. Upstream's Docker build takes one AI provider for the whole server from its `DORY_AI_*` environment variables, which this package does not set, and does not let a team add its own.
 7. Dory's own data uses the embedded database; an external PostgreSQL server cannot be used for it.
 
 ---

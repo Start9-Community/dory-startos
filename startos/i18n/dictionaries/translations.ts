@@ -20,6 +20,7 @@ export default {
     '15': 'Elige una dirección disponible para entrar en Dory.',
     '16': 'Configurar correo',
     '17': 'Permite que Dory envíe por correo enlaces para restablecer la contraseña e invitaciones al equipo.',
+    '18': 'Faltan las claves de Dory. Restaura una copia de seguridad completa.',
   },
   de_DE: {
     '0': 'Weboberfläche',
@@ -40,6 +41,7 @@ export default {
     '15': 'Wähle eine verfügbare Adresse zur Dory-Anmeldung.',
     '16': 'E-Mail konfigurieren',
     '17': 'Lass Dory Links zum Zurücksetzen des Passworts und Teameinladungen per E-Mail senden.',
+    '18': 'Die Dory-Schlüssel fehlen. Stelle eine vollständige Sicherung wieder her.',
   },
   pl_PL: {
     '0': 'Interfejs WWW',
@@ -60,6 +62,7 @@ export default {
     '15': 'Wybierz dostępny adres logowania do Dory.',
     '16': 'Skonfiguruj e-mail',
     '17': 'Pozwól Dory wysyłać e-mailem linki do resetowania hasła i zaproszenia do zespołu.',
+    '18': 'Brakuje kluczy Dory. Przywróć pełną kopię zapasową.',
   },
   fr_FR: {
     '0': 'Interface web',
@@ -80,5 +83,6 @@ export default {
     '15': 'Choisissez une adresse disponible pour vous connecter à Dory.',
     '16': 'Configurer l’e-mail',
     '17': 'Permettez à Dory d’envoyer par e-mail les liens de réinitialisation du mot de passe et les invitations d’équipe.',
+    '18': 'Clés Dory manquantes. Restaurez une sauvegarde complète.',
   },
 } satisfies Record<string, LangDict>

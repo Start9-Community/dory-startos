@@ -25,7 +25,7 @@ Dory connects from your server, so use an address your server can reach.
 
 - **A database elsewhere:** enter its hostname or IP address and port. For a computer at home, that is its address on your network, not `localhost`.
 - **A database on this server:** the service must offer its database as an interface. Use the address and port shown on that interface. Most services keep their internal database private, and Dory cannot reach those.
-- **SQLite and DuckDB:** Dory can create a new file database and keeps it with its own data. It cannot open files from your computer.
+- **SQLite and DuckDB:** Dory can create a new file database. Use its default folder, or one inside `/app/localdata`: a file saved anywhere else is lost when Dory restarts and is not backed up. Dory cannot open files from your computer.
 
 Use a read-only database account unless you mean to change data.
 
