@@ -15,7 +15,7 @@ export const manifest = setupManifest({
     dory: {
       source: {
         dockerTag:
-          'dorylab/dory:v0.44.0@sha256:248dc4e76189d0b301d3e36989eea50beceed8a901e1a5bc54abaec4c2123508',
+          'dorylab/dory:v0.44.1@sha256:fd5762d97a90084be318d26533d1a95e88ecb2810a654d1112f2ca6f9e3f372f',
       },
       arch: ['x86_64', 'aarch64'],
     },

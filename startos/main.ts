@@ -60,6 +60,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
           DB_TYPE: 'pglite',
           PGLITE_DB_PATH: '/app/localdata/pglite',
           DORY_LOCAL_FILES_STORAGE_DIR: '/app/localdata/local-files',
+          DORY_ARTIFACTS_FILESYSTEM_DIR: '/app/localdata/artifacts',
           NEXT_PUBLIC_REQUIRE_EMAIL_VERIFICATION: 'false',
           BETTER_AUTH_URL: new URL(url).origin,
           TRUSTED_ORIGINS: [

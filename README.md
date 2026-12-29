@@ -40,10 +40,10 @@ Everything runs in one subcontainer, `dory`. A `prepare-data` step gives `node` 
 
 Application data and package state are kept on separate volumes.
 
-| Volume    | Mount            | Contents                                                                                                                                                                           |
-| --------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `data`    | `/app/localdata` | `pglite` (embedded PostgreSQL-compatible database), `local-files` (files Dory generates), `apps` (App Center apps), `Dory/databases` (SQLite and DuckDB databases created in Dory) |
-| `startos` | Not mounted      | `store.json`                                                                                                                                                                       |
+| Volume    | Mount            | Contents                                                                                                                                                                                                                                                                |
+| --------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`    | `/app/localdata` | `pglite` (embedded PostgreSQL-compatible database), `local-files` (uploaded files and DuckDB databases, in a folder per team), `artifacts` (query results, including those reports cite), `apps` (App Center apps), `Dory/databases` (SQLite databases created in Dory) |
+| `startos` | Not mounted      | `store.json`                                                                                                                                                                                                                                                            |
 
 Accounts, saved connections, queries and reports are in `pglite`. Passwords of saved connections are encrypted there with a key held in `store.json`.
 
@@ -107,9 +107,10 @@ Both volumes are copied whole while Dory is stopped, so accounts, connections, f
 2. Accounts are not private from each other. Any team owner can also install App Center apps, which run code in the container for every team, and each person who signs up owns a team.
 3. Clients that send their own `Authorization` header, such as the MCP bridge and the Dory CLI, cannot pass the access password prompt.
 4. GitHub and Google sign-in, and the GitHub and Google Drive knowledge connectors, need OAuth credentials the package does not accept.
-5. SQLite, DuckDB and file connections take a path inside the container. There is no upload, and a file saved outside `/app/localdata` is lost on restart. `HOME` points there so Dory's default folder for new databases is kept.
-6. Dory's AI features are unavailable. Upstream's Docker build takes one AI provider for the whole server from its `DORY_AI_*` environment variables, which this package does not set, and does not let a team add its own.
-7. Dory's own data uses the embedded database; an external PostgreSQL server cannot be used for it.
+5. SQLite and DuckDB connections take a path inside the container. A SQLite file saved outside `/app/localdata` is lost on restart; `HOME` points there so Dory's default folder is kept. DuckDB files must be in `/app/localdata/local-files/<team ID>/databases`. Dory's form still suggests `~/Dory/databases` for them, which it then refuses with an error naming the right folder.
+6. Data files (CSV, TSV, Excel, JSON, Parquet) are uploaded from the browser, up to 2 GiB each. The **Server file** option has nothing to open, because the package mounts no other files into the container.
+7. Dory's AI features are unavailable. Upstream's Docker build takes one AI provider for the whole server from its `DORY_AI_*` environment variables, which this package does not set, and does not let a team add its own.
+8. Dory's own data uses the embedded database; an external PostgreSQL server cannot be used for it.
 
 ---
 
@@ -129,6 +130,7 @@ startos_managed_env_vars:
   - DB_TYPE
   - PGLITE_DB_PATH
   - DORY_LOCAL_FILES_STORAGE_DIR
+  - DORY_ARTIFACTS_FILESYSTEM_DIR
   - NEXT_PUBLIC_REQUIRE_EMAIL_VERIFICATION
   - BETTER_AUTH_URL
   - TRUSTED_ORIGINS
