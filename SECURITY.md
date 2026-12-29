@@ -1,7 +1,18 @@
-# Security policy
+# Security Policy
 
-For vulnerabilities in the Dory StartOS package, email [dorystudio.lab@gmail.com](mailto:dorystudio.lab@gmail.com) privately. Please keep sensitive details out of public issues and pull requests.
+This policy covers the Dory StartOS package: the code in this repository, any patches it
+carries, and how it configures and runs Dory. A vulnerability in Dory itself belongs
+with its upstream project; [report it privately there](https://github.com/dorylab/dory/security/advisories/new).
 
-Include the package version shown by StartOS, the impact, any access required to reproduce the problem, and the steps to reproduce it. Remove credentials and private data. Let us know whether you would like credit and which name to use.
+## Reporting a vulnerability
 
-For issues in Dory itself, see the [upstream project](https://github.com/dorylab/dory/security).
+Email your report privately, never in a public issue, pull request or discussion:
+
+- Email: <dorystudio.lab@gmail.com>
+
+Include:
+
+- The package version exactly as StartOS shows it, such as `1.2.3:0`.
+- What an attacker gains, and what access they need to start.
+- Steps to reproduce, ideally from a fresh install.
+- Whether you want credit in the release notes, and the name to use.

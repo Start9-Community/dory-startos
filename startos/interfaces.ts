@@ -1,12 +1,12 @@
 import { sdk } from './sdk'
 import { i18n } from './i18n'
 import { storeJson } from './fileModels/store.json'
-import { uiPort } from './utils'
+import { uiHostId, uiInterfaceId, uiPort } from './utils'
 
 export const primaryUrl = sdk.setupPrimaryUrl({
   id: 'set-primary-url',
-  hostId: 'web',
-  interfaceId: 'ui',
+  hostId: uiHostId,
+  interfaceId: uiInterfaceId,
   metadata: {
     name: i18n('Set Primary URL'),
     description: i18n(
@@ -18,13 +18,14 @@ export const primaryUrl = sdk.setupPrimaryUrl({
     visibility: 'enabled',
   },
   field: { name: i18n('URL'), description: null },
+  ssl: true,
   get: storeJson.read((s) => s.primaryUrl),
   set: (effects, url) => storeJson.merge(effects, { primaryUrl: url }),
 })
 
 export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
   const password = await storeJson.read((s) => s.accessPassword).const(effects)
-  const origin = await sdk.MultiHost.of(effects, 'web').bindPort(uiPort, {
+  const origin = await sdk.MultiHost.of(effects, uiHostId).bindPort(uiPort, {
     protocol: 'http',
     proxy: {
       auth: {
@@ -36,8 +37,8 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
   })
   const ui = sdk.createInterface(effects, {
     name: i18n('Web Interface'),
-    id: 'ui',
-    description: i18n('Open the SQL workspace'),
+    id: uiInterfaceId,
+    description: i18n('Browse databases and run SQL'),
     type: 'ui',
     masked: false,
     schemeOverride: null,

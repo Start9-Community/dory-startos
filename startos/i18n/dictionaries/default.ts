@@ -14,10 +14,12 @@ const dict = {
   'Set Primary URL': 10,
   'Choose the address Dory uses for sign-in and links. Dory restarts when the address changes.': 11,
   URL: 12,
-  'Open the SQL workspace': 13,
+  'Browse databases and run SQL': 13,
   'Set an access password before opening Dory.': 14,
   'Choose an available address for Dory sign-in.': 15,
-  'Missing Dory keys. Restore a complete backup.': 16,
+  'Configure Email': 16,
+  'Let Dory send password reset links and team invitations by email.': 17,
+  'Missing Dory keys. Restore a complete backup.': 18,
 } as const
 
 /**
